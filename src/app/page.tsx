@@ -1,65 +1,160 @@
 import Image from "next/image";
 
-export default function Home() {
+const Page = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="min-h-screen bg-gradient-to-b from-black via-zinc-900 to-black text-white">
+
+      {/* ===== Navbar ===== */}
+      <nav className="fixed top-0 left-0 w-full backdrop-blur bg-black/50 z-50">
+        <div className="max-w-6xl mx-auto flex justify-between items-center px-6 py-4">
+          <h1 className="text-xl font-bold text-indigo-400">Tehreem.dev</h1>
+          <div className="space-x-6 text-sm">
+            <a href="#about" className="hover:text-indigo-400">About</a>
+            <a href="#skills" className="hover:text-indigo-400">Skills</a>
+            <a href="#projects" className="hover:text-indigo-400">Projects</a>
+            <a href="#contact" className="hover:text-indigo-400">Contact</a>
+          </div>
+        </div>
+      </nav>
+
+      {/* ===== Hero Section ===== */}
+      <section className="min-h-screen flex flex-col md:flex-row items-center justify-center gap-10 px-6">
+        <div className="text-center md:text-left max-w-xl">
+          <h2 className="text-4xl md:text-5xl font-extrabold leading-tight">
+            Hi, I’m <span className="text-indigo-400">Tehreem</span> 👋
+          </h2>
+          <p className="mt-4 text-zinc-400">
+            Frontend Developer specializing in Next.js, TypeScript & Tailwind CSS.
+            I build modern, fast & beautiful web experiences.
           </p>
+
+          <div className="mt-6 flex gap-4 justify-center md:justify-start">
+            <a
+              href="#projects"
+              className="px-6 py-3 bg-indigo-500 hover:bg-indigo-600 rounded-xl font-semibold"
+            >
+              View Projects
+            </a>
+            <a
+              href="#contact"
+              className="px-6 py-3 border border-indigo-500 rounded-xl hover:bg-indigo-500/10"
+            >
+              Contact Me
+            </a>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+
+        <div className="relative w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden border-4 border-indigo-500">
+          <Image
+            src="/tehreem.jpeg"   // public/profile.jpg
+            alt="Tehreem Ashraf"
+            fill
+            className="object-cover"
+          />
+        </div>
+      </section>
+
+      {/* ===== About ===== */}
+      <section id="about" className="max-w-5xl mx-auto px-6 py-20">
+        <h3 className="text-3xl font-bold mb-6 text-indigo-400">About Me</h3>
+        <p className="text-zinc-400 leading-relaxed">
+          I’m a passionate frontend developer who loves turning ideas into
+          interactive user interfaces. My focus is writing clean, scalable
+          and performance-optimized code using modern technologies.
+        </p>
+      </section>
+
+      {/* ===== Skills ===== */}
+      <section id="skills" className="bg-zinc-900/50 py-20">
+        <div className="max-w-5xl mx-auto px-6">
+          <h3 className="text-3xl font-bold mb-10 text-indigo-400">Skills</h3>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {[
+              "Next.js",
+              "React",
+              "TypeScript",
+              "Tailwind CSS",
+              "JavaScript",
+              "HTML",
+              "CSS",
+              "Git",
+            ].map((skill) => (
+              <div
+                key={skill}
+                className="p-4 rounded-xl bg-black/60 border border-zinc-700 text-center hover:border-indigo-400 transition"
+              >
+                {skill}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== Projects ===== */}
+      <section id="projects" className="max-w-6xl mx-auto px-6 py-20">
+        <h3 className="text-3xl font-bold mb-10 text-indigo-400">Projects</h3>
+        <div className="grid md:grid-cols-3 gap-6">
+          {[1, 2, 3].map((item) => (
+            <div
+              key={item}
+              className="p-6 rounded-2xl bg-zinc-900 border border-zinc-700 hover:border-indigo-400 transition"
+            >
+              <h4 className="text-xl font-semibold mb-2">
+                Project {item}
+              </h4>
+              <p className="text-zinc-400 text-sm mb-4">
+                Modern responsive website built with Next.js & Tailwind CSS.
+              </p>
+              <button className="text-indigo-400 hover:underline">
+                View Project →
+              </button>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ===== Contact ===== */}
+      <section id="contact" className="bg-zinc-900/50 py-20">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <h3 className="text-3xl font-bold mb-6 text-indigo-400">
+            Contact Me
+          </h3>
+          <p className="text-zinc-400 mb-8">
+            Have a project in mind or want to collaborate?
+          </p>
+
+          <form className="space-y-4 max-w-md mx-auto">
+            <input
+              type="text"
+              placeholder="Your Name"
+              className="w-full px-4 py-3 rounded-xl bg-black border border-zinc-700 focus:outline-none focus:border-indigo-400"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <input
+              type="email"
+              placeholder="Email Address"
+              className="w-full px-4 py-3 rounded-xl bg-black border border-zinc-700 focus:outline-none focus:border-indigo-400"
+            />
+            <textarea
+              placeholder="Your Message"
+              className="w-full px-4 py-3 rounded-xl bg-black border border-zinc-700 focus:outline-none focus:border-indigo-400"
+              rows={4}
+            />
+            <button
+              type="submit"
+              className="w-full py-3 bg-indigo-500 hover:bg-indigo-600 rounded-xl font-semibold"
+            >
+              Send Message
+            </button>
+          </form>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* ===== Footer ===== */}
+      <footer className="text-center py-6 text-zinc-500 text-sm">
+        © {new Date().getFullYear()} Tehreem. All rights reserved.
+      </footer>
+    </main>
   );
-}
+};
+
+export default Page;
